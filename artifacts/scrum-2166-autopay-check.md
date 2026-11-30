@@ -2,6 +2,8 @@
 
 Дата проверки — 30 ноября 2026 года. Использована та же [версия скилла C4 `3001746`](https://github.com/SergAndrianov/agent-skill/blob/30017465035da14c66cbc7a7a346b707accd4ef9/skills/C4/SKILL.md), что и в [повторном прогоне SCRUM-2163](https://github.com/SergAndrianov/agent-skill/blob/3b73a7e976f935c0597c423aab253ab9928eb298/artifacts/scrum-2163-search-and-link-check.md). Прочитаны AGENTS.md, ai-log.md, глоссарий, бизнес-правила и допущения. Фича и две связанные истории прочитаны через MCP Jira. Ответственность за все 11 критериев приёмки отражена в [таблице](scrum-2166-autopay/README.md#критерии-приёмки).
 
+После [замечания в PR](https://github.com/SergAndrianov/agent-skill/pull/2#issuecomment-7272671842) управление и фоновое исполнение собраны на одной обзорной C2-диаграмме. [Исходный отчёт с двумя тематическими представлениями](https://github.com/SergAndrianov/agent-skill/blob/c291636571c13c8b2e464357d9b9696e6c8e0d6b/artifacts/scrum-2166-autopay-check.md).
+
 ## Проверка с учётом ошибок первой фичи
 
 | Что проверено | Результат проверки модели |
@@ -22,11 +24,10 @@ java -jar structurizr-2026.09.19.war validate -w artifacts/scrum-2166-autopay/wo
 java -jar structurizr-2026.09.19.war export -w artifacts/scrum-2166-autopay/workspace.dsl -f static -o render-static
 ```
 
-Обе команды завершились с кодом `0`. В модели четыре прикладных элемента в границе системы, включая логическое хранилище. Оба представления C4 L2 собраны и экспортированы штатным браузерным рендером Structurizr. Для представления исполнения применена ручная компоновка. Проверены подписи, стрелки, границы, легенда и читабельность SVG.
+Обе команды завершились с кодом `0`. В модели четыре прикладных элемента в границе системы, включая логическое хранилище. Обзорное представление C4 L2 собрано из актуального DSL. Для SVG использованы ручная компоновка и браузерный экспорт Structurizr. Визуально проверены подписи, стрелки, граница системы, общая БД и внешние связи.
 
 | Представление | Элементы | Направленные связи |
 | --- | ---: | ---: |
-| [AutopayManagement](scrum-2166-autopay/AutopayManagement.svg) | 5 | 5 |
-| [AutopayExecution](scrum-2166-autopay/AutopayExecution.svg) | 5 | 5 |
+| [AutopayOverview](scrum-2166-autopay/AutopayOverview.svg) | 8 | 10 |
 
 В артефактах отсутствуют токены, реальные платёжные реквизиты и персональные данные. [Расширение модели в Structurizr DSL](https://docs.structurizr.com/dsl/cookbook/workspace-extension/)

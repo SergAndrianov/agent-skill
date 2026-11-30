@@ -52,17 +52,11 @@ workspace extends "../scrum-2163-search-and-link/workspace.dsl" {
     }
 
     views {
-        container platidom "AutopayManagement" "Настройка правил и история автоплатежей" {
-            include client platidom.mobile platidom.api platidom.db bankAccounts
+        container platidom "AutopayOverview" "Управление и фоновое исполнение автоплатежа" {
+            include client platidom.mobile platidom.api platidom.db platidom.worker gis bankAccounts cardProcessing
             exclude relationship.tag!=Autopay
-            title "ПлатиДом — управление автоплатежами (C4 L2)"
-            autoLayout lr 215 165
-        }
-        container platidom "AutopayExecution" "Фоновая оплата и сверка состояния операции" {
-            include platidom.worker platidom.db gis bankAccounts cardProcessing
-            exclude relationship.tag!=Autopay
-            title "ПлатиДом — исполнение и сверка автоплатежей (C4 L2)"
-            autoLayout tb 215 95
+            title "ПлатиДом — автоплатёж с лимитом суммы (C4 L2)"
+            autoLayout lr 215 190
         }
     }
 }
